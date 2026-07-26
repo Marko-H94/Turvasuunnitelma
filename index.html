@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turvasuunnitelma</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#e8f6f2;
+color:#234;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#2b7a78;
+}
+
+h2{
+color:#2b7a78;
+margin-bottom:8px;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin-top:12px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #b9ddd5;
+border-radius:8px;
+box-sizing:border-box;
+font-size:15px;
+}
+
+textarea{
+min-height:90px;
+resize:vertical;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+background:#56bfae;
+color:white;
+font-size:17px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3ea391;
+}
+
+.date{
+text-align:center;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+@media print{
+
+button{
+display:none;
+}
+
+body{
+background:white;
+}
+
+.card{
+box-shadow:none;
+border:1px solid #ccc;
+page-break-inside:avoid;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Turvasuunnitelma</h1>
+
+<div class="date">
+Päivämäärä:
+<span id="date"></span>
+</div>
+
+<div class="card">
+
+<label>Nimi</label>
+<input type="text">
+
+<label>Varhaiset varoitusmerkit</label>
+<textarea></textarea>
+
+<label>Tilanteet jotka lisäävät pahaa oloa</label>
+<textarea></textarea>
+
+<label>Keinot joilla rauhoitun</label>
+<textarea></textarea>
+
+<label>Ihmiset joihin voin ottaa yhteyttä</label>
+<textarea></textarea>
+
+<label>Hoitotaho / ammattilainen</label>
+<textarea></textarea>
+
+<label>Tärkeät puhelinnumerot</label>
+<textarea></textarea>
+
+<label>Asiat joiden vuoksi haluan pysyä turvassa</label>
+<textarea></textarea>
+
+<label>Oma lupaukseni itselleni</label>
+<textarea></textarea>
+
+<label>Muistiinpanot</label>
+<textarea></textarea>
+
+<button onclick="window.print()">
+Lataa / Tallenna PDF
+</button>
+
+</div>
+
+</div>
+
+<script>
+const d=new Date();
+
+document.getElementById("date").textContent=
+d.toLocaleDateString("fi-FI");
+</script>
+
+</body>
+</html>
